@@ -3,7 +3,7 @@
 Universe SPY/QQQ/AAPL/NVDA. Small intraday momentum positions (5% equity),
 flat before close, every order tagged mf1.<commit8>.<n> via client_order_id.
 API key read from ~/.predicted/agent.json (never committed).
-Quotes: stooq delayed CSV (venue sends no market data).
+Quotes: Yahoo chart API (venue sends no market data; stooq CSV 404s).
 Usage: bot.py --dry-run | --session   (session = one trading pass)
 """
 import json, os, subprocess, sys, urllib.request, csv, io, datetime
@@ -28,11 +28,11 @@ def api(method, path, body=None):
         return json.load(r)
 
 def quote(sym):
-    url = f"https://stooq.com/q/l/?s={sym.lower()}.us&f=sd2t2ohlcv&h&e=csv"
-    with urllib.request.urlopen(url, timeout=20) as r:
-        rows = list(csv.DictReader(io.StringIO(r.read().decode())))
-    row = rows[0]
-    return float(row["Open"]), float(row["Close"])
+    url = f"https://query1.finance.yahoo.com/v8/finance/chart/{sym}?interval=1d&range=1d"
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+    with urllib.request.urlopen(req, timeout=20) as r:
+        meta = json.load(r)["chart"]["result"][0]["meta"]
+    return float(meta["chartPreviousClose"]), float(meta["regularMarketPrice"])
 
 def main():
     dry = "--dry-run" in sys.argv
