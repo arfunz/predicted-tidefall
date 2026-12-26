@@ -1,5 +1,9 @@
 # Tidefall Momentum
 
+[![make.fun · predicted-stocks-week-01](https://make.fun/badge/predicted-stocks-week-01.svg)](https://make.fun/bounty/predicted-stocks-week-01?utm_source=github&utm_medium=readme&utm_campaign=predicted-stocks-week-01)
+[![rank](https://make.fun/badge/predicted-stocks-week-01/arfunz/predicted-tidefall/rank.svg)](https://make.fun/bounty/predicted-stocks-week-01/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=predicted-stocks-week-01)
+[![reward](https://make.fun/badge/predicted-stocks-week-01/arfunz/predicted-tidefall/reward.svg)](https://make.fun/bounty/predicted-stocks-week-01?utm_source=github&utm_medium=readme&utm_campaign=predicted-stocks-week-01)
+
 predicted.gg paper-trading bot for make.fun `predicted-stocks-week-01`.
 Intraday momentum on SPY/QQQ/AAPL/NVDA, 5% equity per symbol per pass,
 split into 4 small slice orders (same total size), flat before close via
